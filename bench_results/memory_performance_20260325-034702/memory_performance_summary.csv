@@ -1,0 +1,5 @@
+runtime,test_type,test_num,iterations,valid_iterations,mean_throughput_mb_per_sec,std_throughput_mb_per_sec,min_throughput_mb_per_sec,max_throughput_mb_per_sec
+container,memory,1,30,30,5816.82,16.27,5767.94,5841.83
+container,memory,2,30,30,10401.68,91.78,10103.47,10613.98
+docker,memory,1,30,30,5780.77,15.07,5753.62,5819.82
+docker,memory,2,30,30,10175.83,60.94,10008.22,10296.69

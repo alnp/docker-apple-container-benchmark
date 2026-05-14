@@ -1,0 +1,64 @@
+=== MANIFEST EXPERIMENTAL - MATH PERFORMANCE ===
+Data: Wed Mar 25 09:33:00 -03 2026
+Experimento: Mathematical Computation Performance (Docker vs Apple Container)
+Iterações: 30
+Mínimo válido: 30
+Nível de significância: 0.05
+Nível de confiança: 95%
+
+=== ARQUIVOS GERADOS ===
+total 104
+drwxr-xr-x@ 10 alessandrapereira  staff    320 Mar 25 09:33 .
+drwxr-xr-x@ 78 alessandrapereira  staff   2496 Mar 25 05:59 ..
+-rw-r--r--@  1 alessandrapereira  staff    730 Mar 25 08:38 container_ycruncher_1t.csv
+-rw-r--r--@  1 alessandrapereira  staff    730 Mar 25 09:32 container_ycruncher_2t.csv
+-rw-r--r--@  1 alessandrapereira  staff    730 Mar 25 07:44 docker_ycruncher_1t.csv
+-rw-r--r--@  1 alessandrapereira  staff    730 Mar 25 06:51 docker_ycruncher_2t.csv
+-rw-r--r--@  1 alessandrapereira  staff      0 Mar 25 09:33 manifest.txt
+-rw-r--r--@  1 alessandrapereira  staff    330 Mar 25 09:33 math_performance_summary.csv
+-rw-r--r--@  1 alessandrapereira  staff  22741 Mar 25 09:33 results_math.csv
+-rw-r--r--@  1 alessandrapereira  staff   4444 Mar 25 09:31 system_load_log.csv
+
+=== CONFIGURAÇÕES ===
+- Iterações: 30
+- Validação estatística: Mínimo 30 iterações válidas
+- Teste: PI calculation (2 configurações de threads por runtime)
+- Runtimes: Docker, Apple Container
+- Dígitos de PI: 10000
+- Threads: 1 e 2
+- Método: bc (Basic Calculator) para cálculo de PI
+- Warmup iterations: 5
+
+=== MONITORAMENTO DE CARGA (T4) ===
+- Script: src/utils/monitor_system_load.sh
+- Threshold CPU: 20.0%
+- Threshold Memória: 80.0%
+- Log de carga: system_load_log.csv
+- Nota: Monitoramento é apenas informativo/documental. Não impede execução das iterações.
+
+=== IMAGEM UTILIZADA (RIGOR METODOLÓGICO) ===
+Imagem: alpine:3.19
+Digest: sha256:6cf065f724d522cbb3e1898559cd88f015db8a1a4210d2d048a0853b69b57ba9
+Nota: Imagem idêntica garantida em ambos runtimes para validade experimental
+Ferramenta: bc (Basic Calculator) para cálculo de PI
+
+=== METODOLOGIA ===
+- Medição de performance de computação matemática
+- Validação de resultados (valores numéricos positivos)
+- Análise estatística robusta
+- Transparência total dos dados
+- Baseado em Raj Jain - The Art of Computer Systems Performance Analysis
+
+=== PADRÕES METODOLÓGICOS ===
+- Rigor metodológico adequado para mestrado
+- Validação científica com correções múltiplas
+- Transparência total dos dados e métodos
+- Replicabilidade para outros pesquisadores
+
+=== HARDWARE E SOFTWARE (4ª RODADA) ===
+Modelo:               MacBook Pro (Mac14,10 — MNW93BZ/A)
+Chip:                 Apple M2 Pro (12 núcleos: 8P + 4E)
+Memória RAM:          16 GB
+macOS:                26.3.1 (Build 25D771280a — macOS Tahoe / Darwin 25.3.0)
+Docker Desktop:       29.1.3 (overlay2 | cgroupfs | Linux 6.12.54-linuxkit | aarch64)
+Apple Container CLI:  0.10.0 (release, commit: 6bdb647)

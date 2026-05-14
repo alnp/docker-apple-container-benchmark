@@ -1,0 +1,49 @@
+=== RELATÓRIO DE ANÁLISE ESTATÍSTICA ROBUSTA ===
+BENCHMARK DOCKER VS APPLE CONTAINER
+
+Data da análise: 2026-03-25 05:59:44.663944
+Versão do script: Enhanced Statistical Analysis v2.0
+
+=== AVALIAÇÃO DE RIGOR METODOLÓGICO (INFORMATIVA) ===
+Esta seção avalia se os dados coletados seguem padrões de rigor metodológico.
+A análise estatística é realizada independentemente deste resultado.
+
+⚠️  Status: Dados não seguem rigor metodológico completo
+   (Análise realizada normalmente, mas resultados devem ser interpretados com cautela)
+
+❌ Pontos de atenção:
+  - stream - container Triad: 30 iterações (Jain requer ao menos 36 para precisão ±5.0%)
+
+⚠️  Recomendações:
+  - stream - container Add: Alta variabilidade (CV=11.11%)
+  - stream - container Add: Muitos outliers (23.3%)
+  - stream - container Triad: Alta variabilidade (CV=14.56%)
+  - stream - docker Add: Muitos outliers (26.7%)
+  - stream - docker Copy: Muitos outliers (23.3%)
+  - stream - docker Triad: Alta variabilidade (CV=12.97%)
+
+NOTA: Para rigor metodológico completo, recomenda-se executar com 30 iterações.
+Os resultados apresentados abaixo são válidos, mas podem ter limitações estatísticas.
+
+
+=== ANÁLISE ESTATÍSTICA ROBUSTA (STREAM) ===
+Métrica: Bandwidth (MB/s)
+Resultados dos Testes Estatísticos:
+scenario  docker_n  container_n   docker_mean  container_mean   docker_std  container_std  docker_median  container_median           test_used  test_statistic  p_value  significant_uncorrected docker_normal container_normal  homogeneous_var  effect_size effect_interpretation  statistical_power power_interpretation  p_value_bonferroni  significant_bonferroni  p_value_fdr_bh  significant_fdr_bh
+     Add        60           60  91608.365000    90431.376667  8495.209777    9509.518962       89306.70          89223.15 Mann-Whitney U test          1955.5 0.415908                    False    Non-normal       Non-normal             True     0.130535            Negligible           0.109306                  Low            1.000000                   False        0.528795               False
+    Copy        60           60 101121.636667    98168.541667 13611.148188   13353.786752       97076.65          96438.15 Mann-Whitney U test          2388.0 0.002045                     True    Non-normal       Non-normal             True     0.219022                 Small           0.221443                  Low            0.008181                    True        0.004090                True
+   Scale        60           60 102366.038333    97622.906667 15692.915170   13781.542812       97948.20          96090.75 Mann-Whitney U test          2453.0 0.000615                     True    Non-normal       Non-normal             True     0.321172                 Small           0.414931                  Low            0.002461                    True        0.002461                True
+   Triad        60           60  92327.876667    92434.685000 10873.748267   12598.485199       88669.40          87305.70 Mann-Whitney U test          1920.5 0.528795                    False    Non-normal       Non-normal             True    -0.009076            Negligible           0.050279                  Low            1.000000                   False        0.528795               False
+
+=== RESUMO ===
+Testes com diferença significativa: 2/4
+  Copy: Docker é melhor (p=0.004090, d=0.2190)
+  Scale: Docker é melhor (p=0.002461, d=0.3212)
+
+
+=== LIMITAÇÕES E CONSIDERAÇÕES ===
+1. Tamanho da amostra limitado pode afetar a robustez dos resultados
+2. Múltiplas comparações aumentam a chance de falsos positivos
+3. Testes não-paramétricos podem ter menor poder que testes paramétricos
+4. Resultados são específicos para o ambiente experimental utilizado
+5. Interpretação dos tamanhos de efeito deve considerar o contexto prático

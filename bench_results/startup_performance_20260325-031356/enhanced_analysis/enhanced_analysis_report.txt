@@ -1,0 +1,83 @@
+=== RELATÓRIO DE ANÁLISE ESTATÍSTICA ROBUSTA ===
+BENCHMARK DOCKER VS APPLE CONTAINER
+
+Data da análise: 2026-03-25 03:17:08.939479
+Versão do script: Enhanced Statistical Analysis v2.0
+
+=== AVALIAÇÃO DE RIGOR METODOLÓGICO (INFORMATIVA) ===
+Esta seção avalia se os dados coletados seguem padrões de rigor metodológico.
+A análise estatística é realizada independentemente deste resultado.
+
+✅ Status: Dados seguem rigor metodológico
+
+=== ESTATÍSTICAS DESCRITIVAS APRIMORADAS ===
+Estatísticas Básicas (incluindo Mediana e IQR):
+                        count    mean  median     std    min    max     q25     q75     iqr      p5     p95    skew  kurtosis
+tool      scenario                                                                                                           
+container startup_warm     30  0.9786   0.973  0.0386  0.919  1.100  0.9532  0.9948  0.0415  0.9314  1.0486  1.1621    1.7878
+docker    startup_warm     30  0.1815   0.185  0.0102  0.160  0.195  0.1760  0.1888  0.0128  0.1629  0.1946 -0.6069   -0.7410
+
+Intervalos de Confiança (95%):
+                        ci_lower  ci_upper
+tool      scenario                        
+container startup_warm    0.9642    0.9931
+docker    startup_warm    0.1776    0.1853
+
+=== ESTATÍSTICAS ROBUSTAS (Mediana e IQR) ===
+Mediana e IQR são estatísticas robustas que não são afetadas por outliers.
+IQR (Interquartile Range) = Q3 - Q1
+
+                        median     q25     q75     iqr    mean     std
+tool      scenario                                                    
+container startup_warm   0.973  0.9532  0.9948  0.0415  0.9786  0.0386
+docker    startup_warm   0.185  0.1760  0.1888  0.0128  0.1815  0.0102
+
+=== ANÁLISE ESTATÍSTICA ROBUSTA (STARTUP) ===
+Resultados dos Testes Estatísticos:
+    scenario  docker_n  container_n  docker_mean  container_mean  docker_std  container_std  docker_median  container_median           test_used  test_statistic      p_value  significant_uncorrected docker_normal container_normal  homogeneous_var  effect_size effect_interpretation  statistical_power power_interpretation  p_value_bonferroni  significant_bonferroni  p_value_fdr_bh  significant_fdr_bh
+startup_warm        30           30     0.181467        0.978633    0.010241       0.038649          0.185             0.973 Mann-Whitney U test             0.0 2.982213e-11                     True    Non-normal       Non-normal            False   -28.196122                 Large                1.0                 High        2.982213e-11                    True    2.982213e-11                True
+
+=== INTERPRETAÇÃO DETALHADA ===
+
+--- startup_warm ---
+Teste utilizado: Mann-Whitney U test
+Tamanho da amostra: Docker=30, Apple Container=30
+Normalidade: Docker=Non-normal, Apple Container=Non-normal
+Homogeneidade de variâncias: False
+P-value (não corrigido): 0.000000
+P-value (Bonferroni): 0.000000
+P-value (FDR): 0.000000
+Significativo (FDR): True
+Tamanho do efeito (Cohen's d): -28.1961 (Large)
+Poder estatístico: 1.0000 (High)
+CONCLUSÃO: Docker é significativamente melhor (p=0.000000)
+
+=== ANÁLISE DE VARIÂNCIA (ANOVA) ===
+Teste utilizado: Kruskal-Wallis test
+Estatística: 44.286906
+P-value: 0.000000
+Significativo: True
+Verificação de normalidade por grupo:
+  startup_warm_container: False
+  startup_warm_docker: False
+
+=== RESUMO EXECUTIVO ===
+Total de testes realizados: 1
+Testes com diferença significativa (FDR corrigido): 1
+Taxa de significância: 100.0%
+
+Testes com baixo poder estatístico: 0
+Efeitos grandes encontrados: 1
+Efeitos médios encontrados: 0
+
+=== RECOMENDAÇÕES ===
+3. Considerar análises adicionais para cenários com efeitos grandes
+4. Documentar todas as configurações experimentais para replicabilidade
+5. Realizar validação cruzada dos resultados
+
+=== LIMITAÇÕES E CONSIDERAÇÕES ===
+1. Tamanho da amostra limitado pode afetar a robustez dos resultados
+2. Múltiplas comparações aumentam a chance de falsos positivos
+3. Testes não-paramétricos podem ter menor poder que testes paramétricos
+4. Resultados são específicos para o ambiente experimental utilizado
+5. Interpretação dos tamanhos de efeito deve considerar o contexto prático

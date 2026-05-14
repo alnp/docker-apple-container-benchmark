@@ -1,0 +1,6 @@
+2026-03-25 03:47:01,394 - __main__ - INFO - Logging configurado. Arquivo de log: bench_results/cpu_performance_20260325-031709/enhanced_analysis/analysis.log
+2026-03-25 03:47:01,396 - __main__ - INFO - Carregado results_sysbench.csv: 120 registros
+2026-03-25 03:47:02,333 - __main__ - INFO - Tabela CSV salva com sucesso: bench_results/cpu_performance_20260325-031709/enhanced_analysis/experimental_table_complete.csv
+2026-03-25 03:47:02,334 - __main__ - INFO - Tabela LaTeX salva com sucesso: bench_results/cpu_performance_20260325-031709/enhanced_analysis/experimental_table_complete.tex
+2026-03-25 03:47:02,334 - __main__ - INFO - Tabela resumida salva com sucesso: bench_results/cpu_performance_20260325-031709/enhanced_analysis/experimental_table_summary.csv
+2026-03-25 03:47:02,335 - __main__ - INFO - Relatório estatístico gerado com sucesso: bench_results/cpu_performance_20260325-031709/enhanced_analysis/enhanced_analysis_report.txt

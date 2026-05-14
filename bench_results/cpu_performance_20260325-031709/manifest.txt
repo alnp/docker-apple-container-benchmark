@@ -1,0 +1,63 @@
+=== MANIFEST EXPERIMENTAL - CPU PERFORMANCE ===
+Data: Wed Mar 25 03:46:58 -03 2026
+Experimento: CPU Performance (Docker vs Apple Container)
+Iterações: 30
+Mínimo válido: 30
+Nível de confiança: 95%
+Nível de significância: 0.05
+Warmup iterations: 5
+
+=== ARQUIVOS GERADOS ===
+total 80
+drwxr-xr-x@  3 alessandrapereira  staff     96 Mar 25 03:17 _sysbench_build
+drwxr-xr-x@ 11 alessandrapereira  staff    352 Mar 25 03:46 .
+drwxr-xr-x@ 73 alessandrapereira  staff   2336 Mar 25 03:17 ..
+-rw-r--r--@  1 alessandrapereira  staff    758 Mar 25 03:24 container_sysbench_cpu_1.csv
+-rw-r--r--@  1 alessandrapereira  staff    818 Mar 25 03:32 container_sysbench_cpu_2.csv
+-rw-r--r--@  1 alessandrapereira  staff    340 Mar 25 03:46 cpu_performance_summary.csv
+-rw-r--r--@  1 alessandrapereira  staff    758 Mar 25 03:39 docker_sysbench_cpu_1.csv
+-rw-r--r--@  1 alessandrapereira  staff    818 Mar 25 03:46 docker_sysbench_cpu_2.csv
+-rw-r--r--@  1 alessandrapereira  staff      0 Mar 25 03:46 manifest.txt
+-rw-r--r--@  1 alessandrapereira  staff  10741 Mar 25 03:46 results_sysbench.csv
+-rw-r--r--@  1 alessandrapereira  staff   4455 Mar 25 03:46 system_load_log.csv
+
+=== CONFIGURAÇÕES ===
+- Rigor metodológico: 30 iterações
+- Validação estatística: Mínimo 30 iterações válidas
+- Teste: sysbench cpu (2 testes por runtime)
+- Runtimes: Docker, Apple Container
+- Threads: 1 e 2
+- Tempo: 10 segundos por teste
+
+=== MONITORAMENTO DE CARGA (T4) ===
+- Script: src/utils/monitor_system_load.sh
+- Threshold CPU: 20.0%
+- Threshold Memória: 80.0%
+- Log de carga: system_load_log.csv
+- Nota: Monitoramento é apenas informativo/documental. Não impede execução das iterações.
+
+=== IMAGEM UTILIZADA (RIGOR METODOLÓGICO) ===
+Imagem: local/sysbench:1.0.20-alpine3.19
+Digest: sha256:303a3f9850124e3ebf802ce7999cd1aee33fe0b26daf54e8a62443a4e8e03c84
+Nota: Imagem idêntica garantida em ambos runtimes para validade experimental
+
+=== METODOLOGIA ===
+- Medição de performance de CPU
+- Validação de resultados (valores numéricos positivos)
+- Análise estatística robusta
+- Transparência total dos dados
+
+=== PADRÕES METODOLÓGICOS ===
+- Rigor metodológico adequado para mestrado
+- Validação científica com correções múltiplas
+- Transparência total dos dados e métodos
+- Replicabilidade para outros pesquisadores
+- Contribuição acadêmica inovadora
+
+=== HARDWARE E SOFTWARE (4ª RODADA) ===
+Modelo:               MacBook Pro (Mac14,10 — MNW93BZ/A)
+Chip:                 Apple M2 Pro (12 núcleos: 8P + 4E)
+Memória RAM:          16 GB
+macOS:                26.3.1 (Build 25D771280a — macOS Tahoe / Darwin 25.3.0)
+Docker Desktop:       29.1.3 (overlay2 | cgroupfs | Linux 6.12.54-linuxkit | aarch64)
+Apple Container CLI:  0.10.0 (release, commit: 6bdb647)

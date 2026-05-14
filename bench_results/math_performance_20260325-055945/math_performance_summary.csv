@@ -1,0 +1,5 @@
+runtime,threads,iterations,valid_iterations,mean_time_seconds,std_time_seconds,min_time_seconds,max_time_seconds,mean_throughput_digits_per_sec
+container,1,30,30,90.79,0.78,89.53,92.75,110.15
+container,2,30,30,91.11,1.53,89.50,96.29,109.78
+docker,1,30,30,87.57,1.14,86.67,92.78,114.20
+docker,2,30,30,87.38,0.46,86.86,88.68,114.44

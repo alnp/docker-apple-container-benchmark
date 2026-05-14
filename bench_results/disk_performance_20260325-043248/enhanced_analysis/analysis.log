@@ -1,0 +1,6 @@
+2026-03-25 05:33:29,732 - __main__ - INFO - Logging configurado. Arquivo de log: bench_results/disk_performance_20260325-043248/enhanced_analysis/analysis.log
+2026-03-25 05:33:29,735 - __main__ - INFO - Carregado results_fio.csv: 240 registros
+2026-03-25 05:33:30,477 - __main__ - INFO - Tabela CSV salva com sucesso: bench_results/disk_performance_20260325-043248/enhanced_analysis/experimental_table_complete.csv
+2026-03-25 05:33:30,478 - __main__ - INFO - Tabela LaTeX salva com sucesso: bench_results/disk_performance_20260325-043248/enhanced_analysis/experimental_table_complete.tex
+2026-03-25 05:33:30,479 - __main__ - INFO - Tabela resumida salva com sucesso: bench_results/disk_performance_20260325-043248/enhanced_analysis/experimental_table_summary.csv
+2026-03-25 05:33:30,491 - __main__ - INFO - Relatório estatístico gerado com sucesso: bench_results/disk_performance_20260325-043248/enhanced_analysis/enhanced_analysis_report.txt

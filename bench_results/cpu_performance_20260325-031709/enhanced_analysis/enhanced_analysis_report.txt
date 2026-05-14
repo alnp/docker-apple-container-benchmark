@@ -1,0 +1,19 @@
+=== RELATÓRIO DE ANÁLISE ESTATÍSTICA ROBUSTA ===
+BENCHMARK DOCKER VS APPLE CONTAINER
+
+Data da análise: 2026-03-25 03:47:02.335101
+Versão do script: Enhanced Statistical Analysis v2.0
+
+=== AVALIAÇÃO DE RIGOR METODOLÓGICO (INFORMATIVA) ===
+Esta seção avalia se os dados coletados seguem padrões de rigor metodológico.
+A análise estatística é realizada independentemente deste resultado.
+
+✅ Status: Dados seguem rigor metodológico
+
+
+=== LIMITAÇÕES E CONSIDERAÇÕES ===
+1. Tamanho da amostra limitado pode afetar a robustez dos resultados
+2. Múltiplas comparações aumentam a chance de falsos positivos
+3. Testes não-paramétricos podem ter menor poder que testes paramétricos
+4. Resultados são específicos para o ambiente experimental utilizado
+5. Interpretação dos tamanhos de efeito deve considerar o contexto prático

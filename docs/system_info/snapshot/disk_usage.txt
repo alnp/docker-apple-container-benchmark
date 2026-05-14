@@ -1,0 +1,30 @@
+Filesystem        Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk3s3s1   926Gi    12Gi   233Gi     5%    455k  2.4G    0%   /
+devfs            287Ki   287Ki     0Bi   100%     992     0  100%   /dev
+/dev/disk3s6     926Gi   1.0Gi   233Gi     1%       1  2.4G    0%   /System/Volumes/VM
+/dev/disk3s4     926Gi   8.2Gi   233Gi     4%    1.5k  2.4G    0%   /System/Volumes/Preboot
+/dev/disk3s2     926Gi    52Mi   233Gi     1%     147  2.4G    0%   /System/Volumes/Update
+/dev/disk1s2     500Mi   6.0Mi   481Mi     2%       1  4.9M    0%   /System/Volumes/xarts
+/dev/disk1s1     500Mi   5.6Mi   481Mi     2%      31  4.9M    0%   /System/Volumes/iSCPreboot
+/dev/disk1s3     500Mi   2.8Mi   481Mi     1%      63  4.9M    0%   /System/Volumes/Hardware
+/dev/disk3s1     926Gi   672Gi   233Gi    75%    3.2M  2.4G    0%   /System/Volumes/Data
+map auto_home      0Bi     0Bi     0Bi   100%       0     0     -   /System/Volumes/Data/home
+/dev/disk5s1     9.5Gi   9.2Gi   279Mi    98%    332k  2.9M   10%   /Library/Developer/CoreSimulator/Volumes/watchOS_21S364
+/dev/disk7s1     4.3Gi   4.0Gi   279Mi    94%    328k  2.9M   10%   /Library/Developer/CoreSimulator/Volumes/watchOS_21R355
+/dev/disk9s1      16Gi    15Gi   471Mi    98%    498k  4.8M    9%   /Library/Developer/CoreSimulator/Volumes/iOS_21A342
+/dev/disk11s1    8.3Gi   8.0Gi   255Mi    97%    298k  2.6M   10%   /Library/Developer/CoreSimulator/Volumes/watchOS_23S303
+/dev/disk13s1    6.6Gi   6.2Gi   452Mi    94%    434k  4.6M    9%   /Library/Developer/CoreSimulator/Volumes/iOS_20E247
+/dev/disk15s1    9.7Gi   9.3Gi   305Mi    97%    340k  3.1M   10%   /Library/Developer/CoreSimulator/Volumes/watchOS_21T214
+/dev/disk17s1    8.2Gi   7.9Gi   255Mi    97%    293k  2.6M   10%   /Library/Developer/CoreSimulator/Volumes/watchOS_23R353
+/dev/disk19s1     16Gi    16Gi   439Mi    98%    605k  4.5M   12%   /Library/Developer/CoreSimulator/Volumes/iOS_23B86
+/dev/disk21s1     16Gi    16Gi   426Mi    98%    600k  4.4M   12%   /Library/Developer/CoreSimulator/Volumes/iOS_23A343
+/dev/disk23s1    4.5Gi   4.4Gi   153Mi    97%      13  1.6M    0%   /Library/Developer/CoreSimulator/Cryptex/Images/bundle/SimRuntimeBundle-F4B8C65C-D02E-4BAE-B80A-3FE825B0B4E2
+/dev/disk25s1     11Gi    10Gi   304Mi    98%    275k  3.1M    8%   /Library/Developer/CoreSimulator/Volumes/watchOS_22T572
+/dev/disk27s1     16Gi    16Gi   469Mi    98%    524k  4.8M   10%   /Library/Developer/CoreSimulator/Volumes/iOS_21F79
+/dev/disk29s1     16Gi    16Gi   436Mi    98%    607k  4.5M   12%   /Library/Developer/CoreSimulator/Volumes/iOS_23C54
+/dev/disk31s1    8.5Gi   8.2Gi   252Mi    98%      13  2.6M    0%   /Library/Developer/CoreSimulator/Cryptex/Images/bundle/SimRuntimeBundle-DAA22703-F9A7-4F85-90B2-7FE015C3CDF7
+/dev/disk33s1     19Gi    19Gi   495Mi    98%    559k  5.1M   10%   /Library/Developer/CoreSimulator/Volumes/iOS_22G86
+/dev/disk35s1    9.7Gi   9.4Gi   300Mi    97%    341k  3.1M   10%   /Library/Developer/CoreSimulator/Volumes/watchOS_21T575
+/dev/disk37s1     16Gi    16Gi   467Mi    98%    507k  4.8M   10%   /Library/Developer/CoreSimulator/Volumes/iOS_21C62
+/dev/disk39s1    8.3Gi   8.0Gi   253Mi    98%    297k  2.6M   10%   /Library/Developer/CoreSimulator/Volumes/watchOS_23S36
+/dev/disk41s1     16Gi    16Gi   460Mi    98%    521k  4.7M   10%   /Library/Developer/CoreSimulator/Volumes/iOS_21E213

@@ -1,0 +1,6 @@
+2026-03-25 04:16:49,305 - __main__ - INFO - Logging configurado. Arquivo de log: bench_results/memory_performance_20260325-034702/enhanced_analysis/analysis.log
+2026-03-25 04:16:49,309 - __main__ - INFO - Carregado results_sysbench.csv: 120 registros
+2026-03-25 04:16:50,239 - __main__ - INFO - Tabela CSV salva com sucesso: bench_results/memory_performance_20260325-034702/enhanced_analysis/experimental_table_complete.csv
+2026-03-25 04:16:50,240 - __main__ - INFO - Tabela LaTeX salva com sucesso: bench_results/memory_performance_20260325-034702/enhanced_analysis/experimental_table_complete.tex
+2026-03-25 04:16:50,241 - __main__ - INFO - Tabela resumida salva com sucesso: bench_results/memory_performance_20260325-034702/enhanced_analysis/experimental_table_summary.csv
+2026-03-25 04:16:50,241 - __main__ - INFO - Relatório estatístico gerado com sucesso: bench_results/memory_performance_20260325-034702/enhanced_analysis/enhanced_analysis_report.txt

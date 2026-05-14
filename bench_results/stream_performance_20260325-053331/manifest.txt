@@ -1,0 +1,86 @@
+=== MANIFEST EXPERIMENTAL - STREAM PERFORMANCE ===
+Data: Wed Mar 25 05:59:40 -03 2026
+Experimento: Memory Bandwidth Performance (Docker vs Apple Container)
+Iterações: 30
+Mínimo válido: 30
+Nível de significância: 0.05
+Nível de confiança: 95%
+
+=== ARQUIVOS GERADOS ===
+total 272
+drwxr-xr-x@ 22 alessandrapereira  staff    704 Mar 25 05:59 .
+drwxr-xr-x@ 77 alessandrapereira  staff   2464 Mar 25 05:33 ..
+-rw-r--r--@  1 alessandrapereira  staff   1189 Mar 25 05:38 container_stream_Add_1t.csv
+-rw-r--r--@  1 alessandrapereira  staff   1194 Mar 25 05:57 container_stream_Add_2t.csv
+-rw-r--r--@  1 alessandrapereira  staff   1189 Mar 25 05:59 container_stream_Copy_1t.csv
+-rw-r--r--@  1 alessandrapereira  staff   1219 Mar 25 05:46 container_stream_Copy_2t.csv
+-rw-r--r--@  1 alessandrapereira  staff   1189 Mar 25 05:43 container_stream_Scale_1t.csv
+-rw-r--r--@  1 alessandrapereira  staff   1219 Mar 25 05:52 container_stream_Scale_2t.csv
+-rw-r--r--@  1 alessandrapereira  staff   1189 Mar 25 05:54 container_stream_Triad_1t.csv
+-rw-r--r--@  1 alessandrapereira  staff   1197 Mar 25 05:36 container_stream_Triad_2t.csv
+-rw-r--r--@  1 alessandrapereira  staff   1189 Mar 25 05:41 docker_stream_Add_1t.csv
+-rw-r--r--@  1 alessandrapereira  staff   1195 Mar 25 05:34 docker_stream_Add_2t.csv
+-rw-r--r--@  1 alessandrapereira  staff   1189 Mar 25 05:49 docker_stream_Copy_1t.csv
+-rw-r--r--@  1 alessandrapereira  staff   1219 Mar 25 05:51 docker_stream_Copy_2t.csv
+-rw-r--r--@  1 alessandrapereira  staff   1189 Mar 25 05:56 docker_stream_Scale_1t.csv
+-rw-r--r--@  1 alessandrapereira  staff   1219 Mar 25 05:48 docker_stream_Scale_2t.csv
+-rw-r--r--@  1 alessandrapereira  staff   1189 Mar 25 05:40 docker_stream_Triad_1t.csv
+-rw-r--r--@  1 alessandrapereira  staff   1198 Mar 25 05:44 docker_stream_Triad_2t.csv
+-rw-r--r--@  1 alessandrapereira  staff      0 Mar 25 05:59 manifest.txt
+-rw-r--r--@  1 alessandrapereira  staff  47129 Mar 25 05:59 results_stream.csv
+-rw-r--r--@  1 alessandrapereira  staff   1083 Mar 25 05:59 stream_performance_summary.csv
+-rw-r--r--@  1 alessandrapereira  staff  17824 Mar 25 05:59 system_load_log.csv
+
+=== CONFIGURAÇÕES ===
+- Iterações: 30
+- Validação estatística: Mínimo 30 iterações válidas
+- Teste: STREAM (4 tipos de operação, 2 configurações de threads por runtime)
+- Runtimes: Docker, Apple Container
+- Tamanho do array: 512MB (para ambos runtimes)
+- NOTA: Apple Container requer configuração explícita de memória via --memory
+- Memória configurada automaticamente: 2304MB
+- Para comparação justa, ambos runtimes usam 512MB
+- Threads: 1 e 2
+- Tipos de teste: copy, scale, add, triad
+- Warmup iterations: 5
+
+=== MONITORAMENTO DE CARGA (T4) ===
+- Script: src/utils/monitor_system_load.sh
+- Threshold CPU: 20.0%
+- Threshold Memória: 80.0%
+- Log de carga: system_load_log.csv
+- Nota: Monitoramento é apenas informativo/documental. Não impede execução das iterações.
+
+=== IMAGEM UTILIZADA (RIGOR METODOLÓGICO) ===
+Imagem: mestrado-stream:alpine-3.19
+Digest: sha256:57d5abe2bda1d7fca40ce8e98bc9958aa3d8d226cba6f3c6f21d1e4a7dce1430
+Nota: Imagem idêntica garantida em ambos runtimes para validade experimental
+STREAM compilado dentro do container com flags: -O3 -fopenmp
+
+=== CONTROLE DE "SETUP NOISE" (STREAM) ===
+- Política: remover setup (instalação/compilação/download) de dentro da iteração
+- Implementação:
+  - Imagem local fixa com toolchain (sem apk add no loop): mestrado-stream:alpine-3.19
+  - Compilação do binário 1x por cenário (fora da medição)
+  - Medição executa apenas /opt/stream/stream via exec (estado estacionário)
+
+=== METODOLOGIA ===
+- Medição de bandwidth de memória
+- Validação de resultados (valores numéricos positivos)
+- Análise estatística robusta
+- Transparência total dos dados
+- Baseado em Raj Jain - The Art of Computer Systems Performance Analysis
+
+=== PADRÕES METODOLÓGICOS ===
+- Rigor metodológico adequado para mestrado
+- Validação científica com correções múltiplas
+- Transparência total dos dados e métodos
+- Replicabilidade para outros pesquisadores
+
+=== HARDWARE E SOFTWARE (4ª RODADA) ===
+Modelo:               MacBook Pro (Mac14,10 — MNW93BZ/A)
+Chip:                 Apple M2 Pro (12 núcleos: 8P + 4E)
+Memória RAM:          16 GB
+macOS:                26.3.1 (Build 25D771280a — macOS Tahoe / Darwin 25.3.0)
+Docker Desktop:       29.1.3 (overlay2 | cgroupfs | Linux 6.12.54-linuxkit | aarch64)
+Apple Container CLI:  0.10.0 (release, commit: 6bdb647)

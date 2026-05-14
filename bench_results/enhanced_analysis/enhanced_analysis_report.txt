@@ -1,0 +1,145 @@
+=== RELATÓRIO DE ANÁLISE ESTATÍSTICA ROBUSTA ===
+BENCHMARK DOCKER VS APPLE CONTAINER
+
+Data da análise: 2026-04-21 20:17:21.484570
+Versão do script: Enhanced Statistical Analysis v2.0
+
+=== AVALIAÇÃO DE RIGOR METODOLÓGICO (INFORMATIVA) ===
+Esta seção avalia se os dados coletados seguem padrões de rigor metodológico.
+A análise estatística é realizada independentemente deste resultado.
+
+⚠️  Status: Dados não seguem rigor metodológico completo
+   (Análise realizada normalmente, mas resultados devem ser interpretados com cautela)
+
+❌ Pontos de atenção:
+  - fio - container random_write: 30 iterações (Jain requer ao menos 40 para precisão ±5.0%)
+  - stream - container Triad: 30 iterações (Jain requer ao menos 36 para precisão ±5.0%)
+
+⚠️  Recomendações:
+  - fio - container random_read: Alta variabilidade (CV=13.11%)
+  - fio - container random_write: Alta variabilidade (CV=15.57%)
+  - fio - container sequential_read: Alta variabilidade (CV=11.50%)
+  - stream - container Add: Alta variabilidade (CV=11.11%)
+  - stream - container Add: Muitos outliers (23.3%)
+  - stream - container Triad: Alta variabilidade (CV=14.56%)
+  - stream - docker Add: Muitos outliers (26.7%)
+  - stream - docker Copy: Muitos outliers (23.3%)
+  - stream - docker Triad: Alta variabilidade (CV=12.97%)
+
+NOTA: Para rigor metodológico completo, recomenda-se executar com 30 iterações.
+Os resultados apresentados abaixo são válidos, mas podem ter limitações estatísticas.
+
+=== ESTATÍSTICAS DESCRITIVAS APRIMORADAS ===
+Estatísticas Básicas (incluindo Mediana e IQR):
+                        count    mean  median     std    min    max     q25     q75     iqr      p5     p95    skew  kurtosis
+tool      scenario                                                                                                           
+container startup_warm     30  0.9786   0.973  0.0386  0.919  1.100  0.9532  0.9948  0.0415  0.9314  1.0486  1.1621    1.7878
+docker    startup_warm     30  0.1815   0.185  0.0102  0.160  0.195  0.1760  0.1888  0.0128  0.1629  0.1946 -0.6069   -0.7410
+
+Intervalos de Confiança (95%):
+                        ci_lower  ci_upper
+tool      scenario                        
+container startup_warm    0.9642    0.9931
+docker    startup_warm    0.1776    0.1853
+
+=== ESTATÍSTICAS ROBUSTAS (Mediana e IQR) ===
+Mediana e IQR são estatísticas robustas que não são afetadas por outliers.
+IQR (Interquartile Range) = Q3 - Q1
+
+                        median     q25     q75     iqr    mean     std
+tool      scenario                                                    
+container startup_warm   0.973  0.9532  0.9948  0.0415  0.9786  0.0386
+docker    startup_warm   0.185  0.1760  0.1888  0.0128  0.1815  0.0102
+
+=== ANÁLISE ESTATÍSTICA ROBUSTA (STARTUP) ===
+Resultados dos Testes Estatísticos:
+    scenario  docker_n  container_n  docker_mean  container_mean  docker_std  container_std  docker_median  container_median           test_used  test_statistic      p_value  significant_uncorrected docker_normal container_normal  homogeneous_var  effect_size effect_interpretation  statistical_power power_interpretation  p_value_bonferroni  significant_bonferroni  p_value_fdr_bh  significant_fdr_bh
+startup_warm        30           30     0.181467        0.978633    0.010241       0.038649          0.185             0.973 Mann-Whitney U test             0.0 2.982213e-11                     True    Non-normal       Non-normal            False   -28.196122                 Large                1.0                 High        2.982213e-11                    True    2.982213e-11                True
+
+=== INTERPRETAÇÃO DETALHADA ===
+
+--- startup_warm ---
+Teste utilizado: Mann-Whitney U test
+Tamanho da amostra: Docker=30, Apple Container=30
+Normalidade: Docker=Non-normal, Apple Container=Non-normal
+Homogeneidade de variâncias: False
+P-value (não corrigido): 0.000000
+P-value (Bonferroni): 0.000000
+P-value (FDR): 0.000000
+Significativo (FDR): True
+Tamanho do efeito (Cohen's d): -28.1961 (Large)
+Poder estatístico: 1.0000 (High)
+CONCLUSÃO: Docker é significativamente melhor (p=0.000000)
+
+=== ANÁLISE DE VARIÂNCIA (ANOVA) ===
+Teste utilizado: Kruskal-Wallis test
+Estatística: 44.286906
+P-value: 0.000000
+Significativo: True
+Verificação de normalidade por grupo:
+  startup_warm_container: False
+  startup_warm_docker: False
+
+=== RESUMO EXECUTIVO ===
+Total de testes realizados: 1
+Testes com diferença significativa (FDR corrigido): 1
+Taxa de significância: 100.0%
+
+Testes com baixo poder estatístico: 0
+Efeitos grandes encontrados: 1
+Efeitos médios encontrados: 0
+
+=== RECOMENDAÇÕES ===
+3. Considerar análises adicionais para cenários com efeitos grandes
+4. Documentar todas as configurações experimentais para replicabilidade
+5. Realizar validação cruzada dos resultados
+
+=== ANÁLISE ESTATÍSTICA ROBUSTA (Disk I/O) ===
+Métrica: Throughput (KB/s)
+Resultados dos Testes Estatísticos:
+        scenario  docker_n  container_n  docker_mean  container_mean  docker_std  container_std  docker_median  container_median           test_used  test_statistic      p_value  significant_uncorrected docker_normal container_normal  homogeneous_var  effect_size effect_interpretation  statistical_power power_interpretation  p_value_bonferroni  significant_bonferroni  p_value_fdr_bh  significant_fdr_bh
+     random_read        30           30   182.508000      113.681000    1.312984      14.907274        182.435           110.295 Mann-Whitney U test           870.0 5.569602e-10                     True        Normal       Non-normal             True     6.504255                 Large                1.0                 High        2.227841e-09                    True    5.569602e-10                True
+    random_write        30           30   162.615000       56.361667    0.785743       8.777505        162.805            53.240 Mann-Whitney U test           900.0 3.006634e-11                     True        Normal       Non-normal             True    17.051136                 Large                1.0                 High        1.202654e-10                    True    4.026479e-11                True
+ sequential_read        30           30  4035.680000     2912.637000   13.365637     335.073249       4035.890          2780.420 Mann-Whitney U test           900.0 3.016075e-11                     True        Normal       Non-normal            False     4.736160                 Large                1.0                 High        1.206430e-10                    True    4.026479e-11                True
+sequential_write        30           30  3506.836333     2435.676000   24.574275     214.760125       3511.190          2369.460 Mann-Whitney U test           900.0 3.019859e-11                     True        Normal       Non-normal             True     7.007951                 Large                1.0                 High        1.207944e-10                    True    4.026479e-11                True
+
+=== RESUMO ===
+Testes com diferença significativa: 4/4
+  random_read: Docker é melhor (p=0.000000, d=6.5043)
+  random_write: Docker é melhor (p=0.000000, d=17.0511)
+  sequential_read: Docker é melhor (p=0.000000, d=4.7362)
+  sequential_write: Docker é melhor (p=0.000000, d=7.0080)
+
+
+=== ANÁLISE ESTATÍSTICA ROBUSTA (STREAM) ===
+Métrica: Bandwidth (MB/s)
+Resultados dos Testes Estatísticos:
+scenario  docker_n  container_n   docker_mean  container_mean   docker_std  container_std  docker_median  container_median           test_used  test_statistic  p_value  significant_uncorrected docker_normal container_normal  homogeneous_var  effect_size effect_interpretation  statistical_power power_interpretation  p_value_bonferroni  significant_bonferroni  p_value_fdr_bh  significant_fdr_bh
+     Add        60           60  91608.365000    90431.376667  8495.209777    9509.518962       89306.70          89223.15 Mann-Whitney U test          1955.5 0.415908                    False    Non-normal       Non-normal             True     0.130535            Negligible           0.109306                  Low            1.000000                   False        0.528795               False
+    Copy        60           60 101121.636667    98168.541667 13611.148188   13353.786752       97076.65          96438.15 Mann-Whitney U test          2388.0 0.002045                     True    Non-normal       Non-normal             True     0.219022                 Small           0.221443                  Low            0.008181                    True        0.004090                True
+   Scale        60           60 102366.038333    97622.906667 15692.915170   13781.542812       97948.20          96090.75 Mann-Whitney U test          2453.0 0.000615                     True    Non-normal       Non-normal             True     0.321172                 Small           0.414931                  Low            0.002461                    True        0.002461                True
+   Triad        60           60  92327.876667    92434.685000 10873.748267   12598.485199       88669.40          87305.70 Mann-Whitney U test          1920.5 0.528795                    False    Non-normal       Non-normal             True    -0.009076            Negligible           0.050279                  Low            1.000000                   False        0.528795               False
+
+=== RESUMO ===
+Testes com diferença significativa: 2/4
+  Copy: Docker é melhor (p=0.004090, d=0.2190)
+  Scale: Docker é melhor (p=0.002461, d=0.3212)
+
+
+=== ANÁLISE ESTATÍSTICA ROBUSTA (Math) ===
+Métrica: Execution Time (seconds)
+Resultados dos Testes Estatísticos:
+scenario  docker_n  container_n  docker_mean  container_mean  docker_std  container_std  docker_median  container_median           test_used  test_statistic      p_value  significant_uncorrected docker_normal container_normal  homogeneous_var  effect_size effect_interpretation  statistical_power power_interpretation  p_value_bonferroni  significant_bonferroni  p_value_fdr_bh  significant_fdr_bh
+      pi        60           60     87.47552        90.95017    0.865394       1.215309      87.231312         90.685698 Mann-Whitney U test            58.0 6.216166e-20                     True    Non-normal       Non-normal             True    -3.293631                 Large                1.0                 High        6.216166e-20                    True    6.216166e-20                True
+
+=== RESUMO ===
+Testes com diferença significativa: 1/1
+  pi: Docker é melhor (p=0.000000, d=-3.2936)
+
+
+=== LIMITAÇÕES E CONSIDERAÇÕES ===
+1. Tamanho da amostra limitado pode afetar a robustez dos resultados
+2. Múltiplas comparações aumentam a chance de falsos positivos
+3. Testes não-paramétricos podem ter menor poder que testes paramétricos
+4. Resultados são específicos para o ambiente experimental utilizado
+5. Interpretação dos tamanhos de efeito deve considerar o contexto prático

@@ -1,0 +1,23 @@
+# Dependências Python para Análise Estatística
+
+# Análise de Dados
+pandas>=2.0.0
+numpy>=1.24.0
+
+# Visualização
+matplotlib>=3.7.0
+seaborn>=0.12.0
+
+# Análise Estatística
+scipy>=1.10.0
+statsmodels>=0.14.0
+
+# Processamento de Dados
+# jq é instalado via Homebrew, não via pip
+
+# Utilitários
+# bc é instalado via Homebrew, não via pip
+
+# Ferramentas de Benchmark (instaladas via Homebrew)
+# brew install hyperfine sysbench wrk iperf3 bc
+# (Opcional) brew install jq fio

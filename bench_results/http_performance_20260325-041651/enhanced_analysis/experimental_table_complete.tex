@@ -1,0 +1,39 @@
+% Tabela Experimental Completa - Benchmark Docker vs Apple Container
+% Gerada automaticamente por analyze_results_enhanced.py
+%
+% Para usar no LaTeX, copie o conteúdo da seção desejada
+%
+\documentclass{article}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{array}
+\begin{document}
+
+% ============================================
+% TABELA: HTTP
+% ============================================
+
+\begin{table}[h]
+\centering
+\small
+\caption{Resultados Experimentais: HTTP}
+\label{tab:http}
+\begin{tabular}{lccccccccc}
+\toprule
+Cenário & Tool & N & Média & DP & Mediana & IQR & CI 95\% & Effect Size & p-value (FDR) \\
+ & & & & & & & [inferior, superior] & (Cohen's d) & \\
+\midrule
+\multirow{2}{*}{http} & Docker & 30 & 45334.7187 & 349.3395 & 45316.4250 & 377.5275 & [45204.2731, 45465.1642] & -26.4771 & 0.0000*** \\
+ & Container & 30 & 56650.6267 & 493.2321 & 56692.7050 & 433.6450 & [56466.4508, 56834.8025] &  &  \\
+\midrule
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\small
+\item N: tamanho da amostra; DP: desvio padrão; IQR: intervalo interquartil; CI: intervalo de confiança; Effect Size: tamanho do efeito (Cohen's d); p-value corrigido por FDR (Benjamini-Hochberg).
+\item Significância: *** p < 0.001, ** p < 0.01, * p < 0.05
+\end{tablenotes}
+\end{table}
+
+\end{document}

@@ -1,0 +1,9 @@
+runtime,test_type,iterations,valid_iterations,mean_throughput_kb_per_sec,std_throughput_kb_per_sec,min_throughput_kb_per_sec,max_throughput_kb_per_sec
+container,random_read,30,30,113.68,14.91,107.94,189.50
+container,random_write,30,30,56.36,8.78,49.89,86.18
+container,sequential_read,30,30,2912.64,335.07,2756.62,3981.30
+container,sequential_write,30,30,2435.68,214.76,2335.36,3270.17
+docker,random_read,30,30,182.51,1.31,179.96,185.73
+docker,random_write,30,30,162.61,0.79,160.64,163.87
+docker,sequential_read,30,30,4035.68,13.37,4007.79,4072.59
+docker,sequential_write,30,30,3506.84,24.57,3437.45,3546.64

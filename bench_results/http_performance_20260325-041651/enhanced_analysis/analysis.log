@@ -1,0 +1,6 @@
+2026-03-25 04:32:47,146 - __main__ - INFO - Logging configurado. Arquivo de log: bench_results/http_performance_20260325-041651/enhanced_analysis/analysis.log
+2026-03-25 04:32:47,150 - __main__ - INFO - Carregado results_wrk.csv: 60 registros
+2026-03-25 04:32:47,173 - __main__ - INFO - Tabela CSV salva com sucesso: bench_results/http_performance_20260325-041651/enhanced_analysis/experimental_table_complete.csv
+2026-03-25 04:32:47,174 - __main__ - INFO - Tabela LaTeX salva com sucesso: bench_results/http_performance_20260325-041651/enhanced_analysis/experimental_table_complete.tex
+2026-03-25 04:32:47,174 - __main__ - INFO - Tabela resumida salva com sucesso: bench_results/http_performance_20260325-041651/enhanced_analysis/experimental_table_summary.csv
+2026-03-25 04:32:47,174 - __main__ - INFO - Relatório estatístico gerado com sucesso: bench_results/http_performance_20260325-041651/enhanced_analysis/enhanced_analysis_report.txt

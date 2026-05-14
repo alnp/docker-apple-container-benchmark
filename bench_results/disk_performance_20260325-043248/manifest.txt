@@ -1,0 +1,73 @@
+=== MANIFEST EXPERIMENTAL - DISK PERFORMANCE ===
+Data: Wed Mar 25 05:33:26 -03 2026
+Experimento: Disk I/O Performance (Docker vs Apple Container)
+Iterações: 30
+Mínimo válido: 30
+Nível de significância: 0.05
+Nível de confiança: 95%
+
+=== ARQUIVOS GERADOS ===
+total 152
+drwxr-xr-x@ 14 alessandrapereira  staff    448 Mar 25 05:33 .
+drwxr-xr-x@ 76 alessandrapereira  staff   2432 Mar 25 04:32 ..
+-rw-r--r--@  1 alessandrapereira  staff    879 Mar 25 05:10 container_fio_random_read.csv
+-rw-r--r--@  1 alessandrapereira  staff    849 Mar 25 04:48 container_fio_random_write.csv
+-rw-r--r--@  1 alessandrapereira  staff    879 Mar 25 05:03 container_fio_sequential_read.csv
+-rw-r--r--@  1 alessandrapereira  staff    879 Mar 25 04:40 container_fio_sequential_write.csv
+-rw-r--r--@  1 alessandrapereira  staff    607 Mar 25 05:33 disk_performance_summary.csv
+-rw-r--r--@  1 alessandrapereira  staff    879 Mar 25 05:25 docker_fio_random_read.csv
+-rw-r--r--@  1 alessandrapereira  staff    879 Mar 25 04:55 docker_fio_random_write.csv
+-rw-r--r--@  1 alessandrapereira  staff    879 Mar 25 05:18 docker_fio_sequential_read.csv
+-rw-r--r--@  1 alessandrapereira  staff    879 Mar 25 05:33 docker_fio_sequential_write.csv
+-rw-r--r--@  1 alessandrapereira  staff      0 Mar 25 05:33 manifest.txt
+-rw-r--r--@  1 alessandrapereira  staff  24863 Mar 25 05:33 results_fio.csv
+-rw-r--r--@  1 alessandrapereira  staff   8895 Mar 25 05:33 system_load_log.csv
+
+=== CONFIGURAÇÕES ===
+- Iterações: 30
+- Validação estatística: Mínimo 30 iterações válidas
+- Teste: fio (4 tipos de I/O por runtime)
+- Runtimes: Docker, Apple Container
+- Tamanho do teste: 1024MB
+- Tipos de teste: sequential_write, sequential_read, random_write, random_read
+- Warmup iterations: 5
+
+=== MONITORAMENTO DE CARGA (T4) ===
+- Script: src/utils/monitor_system_load.sh
+- Threshold CPU: 20.0%
+- Threshold Memória: 80.0%
+- Log de carga: system_load_log.csv
+- Nota: Monitoramento é apenas informativo/documental. Não impede execução das iterações.
+
+=== IMAGEM UTILIZADA (RIGOR METODOLÓGICO) ===
+Imagem: mestrado-fio:alpine-3.19
+Digest: sha256:3d097cd620ec43bed7d6e762feec7592fb43091437b59f38b05dea30fe1b7e2e
+Nota: Imagem idêntica garantida em ambos runtimes para validade experimental
+
+=== CONTROLE DE "SETUP NOISE" (ALTÍSSIMA PRIORIDADE) ===
+- Política: remover setup dentro da iteração (instalação de pacotes, criação de dataset)
+- Implementação:
+  - Imagem derivada (fio+jq) construída antes da medição
+  - Container worker por teste (runtime+test_type) e exec por iteração
+  - Dataset (arquivo fio_*.dat) preparado uma vez por teste, fora do loop de medição
+
+=== METODOLOGIA ===
+- Medição de performance de I/O de disco
+- Validação de resultados (valores numéricos positivos)
+- Análise estatística robusta
+- Transparência total dos dados
+- Baseado em Raj Jain - The Art of Computer Systems Performance Analysis
+
+=== PADRÕES METODOLÓGICOS ===
+- Rigor metodológico adequado para mestrado
+- Validação científica com correções múltiplas
+- Transparência total dos dados e métodos
+- Replicabilidade para outros pesquisadores
+
+=== HARDWARE E SOFTWARE (4ª RODADA) ===
+Modelo:               MacBook Pro (Mac14,10 — MNW93BZ/A)
+Chip:                 Apple M2 Pro (12 núcleos: 8P + 4E)
+Memória RAM:          16 GB
+macOS:                26.3.1 (Build 25D771280a — macOS Tahoe / Darwin 25.3.0)
+Docker Desktop:       29.1.3 (overlay2 | cgroupfs | Linux 6.12.54-linuxkit | aarch64)
+Apple Container CLI:  0.10.0 (release, commit: 6bdb647)

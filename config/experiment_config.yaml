@@ -1,0 +1,182 @@
+# Configuração do Experimento Docker vs Apple Container
+# Dissertação de Mestrado
+#
+# NATUREZA DESTE ARQUIVO
+# Este YAML é REGISTRO DOCUMENTAL do protocolo pretendido — não é lido em
+# tempo de execução por nenhum script de benchmark, pelo orquestrador
+# (src/benchmarks/run_experiment.sh) ou pelos módulos de análise.
+# Os valores efetivos usados na coleta vêm de:
+#   - defaults hardcoded em cada src/benchmarks/run_*_performance.sh
+#     (ex.: SYSBENCH_IMAGE, PAUSE_*, ITERATIONS, WARMUP_ITERATIONS);
+#   - overrides via variáveis de ambiente *_OVERRIDE exportadas pelo
+#     orquestrador antes de invocar cada script.
+# Este ficheiro deve permanecer SINCRONIZADO com esses defaults para servir
+# como fonte única de leitura humana e auditoria; qualquer mudança de
+# parâmetro precisa ser aplicada nos scripts e refletida aqui.
+
+experiment:
+  name: "Docker vs Apple Container Benchmark"
+  version: "1.0.0"
+  author: "Alessandra Pereira"
+  institution: "Universidade Federal de Pernambuco"
+  date: "2025-10-24"
+
+# Configurações de Benchmark
+benchmark:
+  iterations: 30
+  warmup_iterations: 5
+  min_valid_iterations: 30  # 30 iterações principais (warmup é adicional)
+  alpha_level: 0.05
+  enable_randomization: true  # Randomização ativada por padrão
+  
+  # Pausas entre testes (segundos), conforme Cap 3 (sec:metodo_amostragem).
+  # Os scripts de benchmark codificam estes valores como default e os aceitam
+  # via PAUSE_*_OVERRIDE; o orquestrador (run_experiment.sh) os repassa.
+  pauses:
+    startup: 2
+    cpu_memory: 2
+    http: 4
+    disk: 3
+    stream: 2
+    math: 2
+  
+  # Métricas Testadas (7 benchmarks)
+  metrics:
+    - startup_performance
+    - cpu_performance
+    - memory_performance
+    - http_performance
+    - disk_performance
+    - stream_performance
+    - math_performance
+  
+  # Configurações por Métrica
+  startup:
+    timeout: 60
+    sleep_duration: 60
+    # Protocolo vigente: apenas startup_warm em run_startup_performance.sh (imagem em cache).
+    types: [warm]
+  
+  cpu:
+    threads: [1, 2]
+    duration: 10  # segundos
+  
+  memory:
+    threads: [1, 2]
+    # Nota: o limite de memória do *container* (8 GiB) é aplicado em runtime
+    # via flag --memory de `container run` para o Apple Container; ver
+    # CONTAINER_STANDARD_MEMORY em src/utils/benchmark_utils.sh. O sysbench
+    # roda com --memory-size default (interno); a métrica reportada é vazão.
+
+  http:
+    duration: 10  # segundos
+    connections: 100
+    threads: 4
+    port: 8080  # porta base; ajuste automático sequencial até 50 tentativas
+                # (HTTP_PORT_STRATEGY=auto, HTTP_PORT_MAX_TRIES=50 em run_http_performance.sh)
+  
+  disk:
+    size_mb: 1024  # tamanho do teste em MB
+    io_types:
+      - sequential_read
+      - sequential_write
+      - random_read
+      - random_write
+  
+  stream:
+    array_size_mb: 512  # tamanho do array em MB (valor efetivamente usado na rodada final; script default = 512MB)
+    operations: [Copy, Scale, Add, Triad]
+    threads: [1, 2]
+  
+  math:
+    pi_digits: 10000  # dígitos de PI (10 mil, conforme metodologia)
+    threads: [1, 2]   # bc é single-thread por processo; cenário 2t executa 2 processos em paralelo
+                      # CSVs gerados: docker_ycruncher_{1,2}t.csv e container_ycruncher_{1,2}t.csv
+                      # (nome "ycruncher" é histórico — instrumento real é bc; ver Cap 4 sec math)
+
+# Configurações de Análise
+analysis:
+  statistical_tests:
+    - mann_whitney_u
+    - anova
+    - t_test
+    
+  corrections:
+    - bonferroni
+    - fdr
+    
+  confidence_level: 0.95
+  
+  visualizations:
+    - performance_comparison
+    - statistical_dashboard
+    - startup_analysis
+    - cdf_boxen_analysis
+
+# Configurações de Sistema
+system:
+  platform: "macOS"
+  architecture: "ARM64"
+  min_macos_version: "26"
+  
+  # Versões serão capturadas automaticamente durante execução
+  docker_version: "auto"  # Será preenchido com: docker --version
+  apple_container_version: "auto"  # Será preenchido com: container --version
+  python_version: "auto"  # Será preenchido com: python3 --version
+  sysbench_version: "auto"  # Será preenchido com: sysbench --version
+  wrk_version: "auto"  # Será preenchido com: wrk --version
+  
+  # Imagens Docker/Container (digests serão capturados durante execução)
+  # IMPORTANTE: Usar tags fixas (não "latest") para reprodutibilidade científica
+  images:
+    nginx:
+      tag: "stable"  # Tag fixa (nginx mantém "stable" como versão específica)
+      digest: "auto"  # Será preenchido com: docker image inspect nginx:stable --format '{{.RepoDigests}}'
+    alpine:
+      tag: "3.19"  # Tag fixa para reprodutibilidade (NÃO usar "latest")
+      digest: "auto"  # Será preenchido com: docker image inspect alpine:3.19 --format '{{.RepoDigests}}'
+    alpine_fio:
+      tag: "3.19"  # Mesma versão do Alpine base
+      digest: "auto"  # Usado para testes de Disk I/O
+    sysbench:
+      # Imagem construída localmente a partir de Alpine 3.19 + apk add sysbench.
+      # Receita: ensure_sysbench_image() em src/benchmarks/run_cpu_performance.sh.
+      # Mesma imagem (mesmo digest) usada nos dois runtimes para garantir validade.
+      image: "local/sysbench"
+      tag: "1.0.20-alpine3.19"
+      digest: "sha256:303a3f9850124e3ebf802ce7999cd1aee33fe0b26daf54e8a62443a4e8e03c84"  # imagem efetivamente utilizada no estudo
+  
+  # Limitações Conhecidas
+  limitations:
+    - pull_tests_disabled: "Rate limiting Docker Hub"
+    - rosetta_impact: "Minimal with ARM64 native Docker"
+    
+# Configurações de Output
+output:
+  results_dir: "bench_results"  # Diretório na raiz (onde scripts salvam)
+  analysis_dir: "enhanced_analysis"  # Subdiretório dentro de cada experimento
+  figures_dir: "enhanced_analysis"  # Mesmo diretório da análise
+  
+  formats:
+    - csv
+    - png
+    - txt
+    
+  timestamp_format: "%Y%m%d-%H%M%S"
+
+# Parâmetros de Override (para quick/ultra-quick via variáveis de ambiente)
+# Estes valores podem ser sobrescritos via ITERATIONS_OVERRIDE, MIN_VALID_OVERRIDE, etc.
+# Valores padrão para modos quick/ultra-quick:
+quick_mode:
+  iterations: 5
+  min_valid_iterations: 5
+  stream_array_size_mb: 100
+  pi_digits: 3
+  fio_size_mb: 1024
+
+ultra_quick_mode:
+  iterations: 2
+  min_valid_iterations: 2
+  stream_array_size_mb: 50
+  pi_digits: 1
+  fio_size_mb: 100

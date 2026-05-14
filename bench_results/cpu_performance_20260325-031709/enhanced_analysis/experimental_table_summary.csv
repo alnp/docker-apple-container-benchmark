@@ -1,0 +1,5 @@
+benchmark,scenario,tool,n,mean,std,median,iqr,ci_lower,ci_upper,effect_size,p_value_fdr_bh,significant,statistical_power
+CPU/Memory,cpu_1t,container,30,8556.1707,16.5256,8559.0350,23.2850,8549.9999,8562.3414,-3.1844,0.0000,True,1.0000
+CPU/Memory,cpu_1t,docker,30,8499.1650,19.1788,8503.7600,18.0175,8492.0035,8506.3265,-3.1844,0.0000,True,1.0000
+CPU/Memory,cpu_2t,container,30,16550.8333,16.1210,16550.6600,21.0125,16544.8136,16556.8530,-1.9077,0.0000,True,1.0000
+CPU/Memory,cpu_2t,docker,30,16491.0913,41.2494,16498.9550,32.5200,16475.6885,16506.4941,-1.9077,0.0000,True,1.0000

@@ -1,0 +1,1 @@
+container CLI version 0.10.0 (build: release, commit: 6bdb647)

@@ -1,0 +1,12 @@
+=== STATUS DO EXPERIMENTO COMPLETO ===
+Data: Wed Mar 25 03:13:55 -03 2026
+Diretório: bench_results/experiment_20260325-031355
+Nota: cada benchmark gera seu próprio diretório em bench_results/
+
+Wed Mar 25 03:17:09 -03 2026 - STARTUP: OK
+Wed Mar 25 03:47:02 -03 2026 - CPU: OK
+Wed Mar 25 04:16:50 -03 2026 - MEMORY: OK
+Wed Mar 25 04:32:47 -03 2026 - HTTP: OK
+Wed Mar 25 05:33:30 -03 2026 - DISK: OK
+Wed Mar 25 05:59:44 -03 2026 - STREAM: OK
+Wed Mar 25 09:33:04 -03 2026 - MATH: OK

@@ -1,0 +1,39 @@
+% Tabela Experimental Completa - Benchmark Docker vs Apple Container
+% Gerada automaticamente por analyze_results_enhanced.py
+%
+% Para usar no LaTeX, copie o conteúdo da seção desejada
+%
+\documentclass{article}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{array}
+\begin{document}
+
+% ============================================
+% TABELA: Startup
+% ============================================
+
+\begin{table}[h]
+\centering
+\small
+\caption{Resultados Experimentais: Startup}
+\label{tab:startup}
+\begin{tabular}{lccccccccc}
+\toprule
+Cenário & Tool & N & Média & DP & Mediana & IQR & CI 95\% & Effect Size & p-value (FDR) \\
+ & & & & & & & [inferior, superior] & (Cohen's d) & \\
+\midrule
+\multirow{2}{*}{startup\_warm} & Docker & 30 & 0.1815 & 0.0102 & 0.1850 & 0.0128 & [0.1776, 0.1853] & -28.1961 & 0.0000*** \\
+ & Container & 30 & 0.9786 & 0.0386 & 0.9730 & 0.0415 & [0.9642, 0.9931] &  &  \\
+\midrule
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\small
+\item N: tamanho da amostra; DP: desvio padrão; IQR: intervalo interquartil; CI: intervalo de confiança; Effect Size: tamanho do efeito (Cohen's d); p-value corrigido por FDR (Benjamini-Hochberg).
+\item Significância: *** p < 0.001, ** p < 0.01, * p < 0.05
+\end{tablenotes}
+\end{table}
+
+\end{document}

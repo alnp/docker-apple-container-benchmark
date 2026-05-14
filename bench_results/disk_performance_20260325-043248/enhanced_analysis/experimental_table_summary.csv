@@ -1,0 +1,9 @@
+benchmark,scenario,tool,n,mean,std,median,iqr,ci_lower,ci_upper,effect_size,p_value_fdr_bh,significant,statistical_power
+Disk I/O,random_read,container,30,113.6810,14.9073,110.2950,1.2950,108.1145,119.2475,6.5043,0.0000,True,1.0000
+Disk I/O,random_read,docker,30,182.5080,1.3130,182.4350,1.7975,182.0177,182.9983,6.5043,0.0000,True,1.0000
+Disk I/O,random_write,container,30,56.3617,8.7775,53.2400,0.6450,53.0841,59.6392,17.0511,0.0000,True,1.0000
+Disk I/O,random_write,docker,30,162.6150,0.7857,162.8050,1.0375,162.3216,162.9084,17.0511,0.0000,True,1.0000
+Disk I/O,sequential_read,container,30,2912.6370,335.0732,2780.4200,40.2150,2787.5186,3037.7554,4.7362,0.0000,True,1.0000
+Disk I/O,sequential_read,docker,30,4035.6800,13.3656,4035.8900,12.0500,4030.6892,4040.6708,4.7362,0.0000,True,1.0000
+Disk I/O,sequential_write,container,30,2435.6760,214.7601,2369.4600,22.5750,2355.4833,2515.8687,7.0080,0.0000,True,1.0000
+Disk I/O,sequential_write,docker,30,3506.8363,24.5743,3511.1900,29.6900,3497.6601,3516.0125,7.0080,0.0000,True,1.0000

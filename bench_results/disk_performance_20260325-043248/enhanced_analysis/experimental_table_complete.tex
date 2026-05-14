@@ -1,0 +1,48 @@
+% Tabela Experimental Completa - Benchmark Docker vs Apple Container
+% Gerada automaticamente por analyze_results_enhanced.py
+%
+% Para usar no LaTeX, copie o conteúdo da seção desejada
+%
+\documentclass{article}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{array}
+\begin{document}
+
+% ============================================
+% TABELA: Disk I/O
+% ============================================
+
+\begin{table}[h]
+\centering
+\small
+\caption{Resultados Experimentais: Disk I/O}
+\label{tab:disk_i_o}
+\begin{tabular}{lccccccccc}
+\toprule
+Cenário & Tool & N & Média & DP & Mediana & IQR & CI 95\% & Effect Size & p-value (FDR) \\
+ & & & & & & & [inferior, superior] & (Cohen's d) & \\
+\midrule
+\multirow{2}{*}{random\_read} & Docker & 30 & 182.5080 & 1.3130 & 182.4350 & 1.7975 & [182.0177, 182.9983] & 6.5043 & 0.0000*** \\
+ & Container & 30 & 113.6810 & 14.9073 & 110.2950 & 1.2950 & [108.1145, 119.2475] &  &  \\
+\midrule
+\multirow{2}{*}{random\_write} & Docker & 30 & 162.6150 & 0.7857 & 162.8050 & 1.0375 & [162.3216, 162.9084] & 17.0511 & 0.0000*** \\
+ & Container & 30 & 56.3617 & 8.7775 & 53.2400 & 0.6450 & [53.0841, 59.6392] &  &  \\
+\midrule
+\multirow{2}{*}{sequential\_read} & Docker & 30 & 4035.6800 & 13.3656 & 4035.8900 & 12.0500 & [4030.6892, 4040.6708] & 4.7362 & 0.0000*** \\
+ & Container & 30 & 2912.6370 & 335.0732 & 2780.4200 & 40.2150 & [2787.5186, 3037.7554] &  &  \\
+\midrule
+\multirow{2}{*}{sequential\_write} & Docker & 30 & 3506.8363 & 24.5743 & 3511.1900 & 29.6900 & [3497.6601, 3516.0125] & 7.0080 & 0.0000*** \\
+ & Container & 30 & 2435.6760 & 214.7601 & 2369.4600 & 22.5750 & [2355.4833, 2515.8687] &  &  \\
+\midrule
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\small
+\item N: tamanho da amostra; DP: desvio padrão; IQR: intervalo interquartil; CI: intervalo de confiança; Effect Size: tamanho do efeito (Cohen's d); p-value corrigido por FDR (Benjamini-Hochberg).
+\item Significância: *** p < 0.001, ** p < 0.01, * p < 0.05
+\end{tablenotes}
+\end{table}
+
+\end{document}

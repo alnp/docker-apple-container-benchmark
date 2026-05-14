@@ -1,0 +1,11 @@
+# Override dos padrões do .gitignore raiz — incluir todos os resultados do benchmark
+!enhanced_analysis/
+!*_analysis/
+!*.png
+!*.pdf
+!*.log
+!*.csv
+!*.tex
+!*.txt
+!manifest.txt
+!enhanced_analysis_report.txt

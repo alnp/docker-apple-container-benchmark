@@ -1,0 +1,11 @@
+=== Ferramentas no HOST ===
+
+=== sysbench ===
+sysbench 1.0.20
+
+=== fio ===
+fio-3.41
+
+=== wrk ===
+wrk 4.2.0 [kqueue] Copyright (C) 2012 Will Glozer
+Não instalado

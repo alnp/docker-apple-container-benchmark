@@ -1,0 +1,5 @@
+benchmark,scenario,tool,n,mean,std,median,iqr,ci_lower,ci_upper,effect_size,p_value_fdr_bh,significant,statistical_power
+Math,pi_1t,container,30,90.7895,0.7788,90.6611,0.7128,90.4987,91.0803,-3.2984,0.0000,True,1.0000
+Math,pi_1t,docker,30,87.5738,1.1377,87.2492,0.5894,87.1489,87.9986,-3.2984,0.0000,True,1.0000
+Math,pi_2t,container,30,91.1108,1.5313,90.8723,1.3478,90.5390,91.6827,-3.3038,0.0000,True,1.0000
+Math,pi_2t,docker,30,87.3773,0.4574,87.2165,0.5736,87.2065,87.5481,-3.3038,0.0000,True,1.0000

@@ -1,0 +1,6 @@
+2026-03-25 09:33:03,331 - __main__ - INFO - Logging configurado. Arquivo de log: bench_results/math_performance_20260325-055945/enhanced_analysis/analysis.log
+2026-03-25 09:33:03,333 - __main__ - INFO - Carregado results_math.csv: 240 registros
+2026-03-25 09:33:04,008 - __main__ - INFO - Tabela CSV salva com sucesso: bench_results/math_performance_20260325-055945/enhanced_analysis/experimental_table_complete.csv
+2026-03-25 09:33:04,009 - __main__ - INFO - Tabela LaTeX salva com sucesso: bench_results/math_performance_20260325-055945/enhanced_analysis/experimental_table_complete.tex
+2026-03-25 09:33:04,009 - __main__ - INFO - Tabela resumida salva com sucesso: bench_results/math_performance_20260325-055945/enhanced_analysis/experimental_table_summary.csv
+2026-03-25 09:33:04,015 - __main__ - INFO - Relatório estatístico gerado com sucesso: bench_results/math_performance_20260325-055945/enhanced_analysis/enhanced_analysis_report.txt

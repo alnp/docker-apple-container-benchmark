@@ -1,0 +1,42 @@
+% Tabela Experimental Completa - Benchmark Docker vs Apple Container
+% Gerada automaticamente por analyze_results_enhanced.py
+%
+% Para usar no LaTeX, copie o conteúdo da seção desejada
+%
+\documentclass{article}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{array}
+\begin{document}
+
+% ============================================
+% TABELA: Math
+% ============================================
+
+\begin{table}[h]
+\centering
+\small
+\caption{Resultados Experimentais: Math}
+\label{tab:math}
+\begin{tabular}{lccccccccc}
+\toprule
+Cenário & Tool & N & Média & DP & Mediana & IQR & CI 95\% & Effect Size & p-value (FDR) \\
+ & & & & & & & [inferior, superior] & (Cohen's d) & \\
+\midrule
+\multirow{2}{*}{pi\_1t} & Docker & 30 & 87.5738 & 1.1377 & 87.2492 & 0.5894 & [87.1489, 87.9986] & -3.2984 & 0.0000*** \\
+ & Container & 30 & 90.7895 & 0.7788 & 90.6611 & 0.7128 & [90.4987, 91.0803] &  &  \\
+\midrule
+\multirow{2}{*}{pi\_2t} & Docker & 30 & 87.3773 & 0.4574 & 87.2165 & 0.5736 & [87.2065, 87.5481] & -3.3038 & 0.0000*** \\
+ & Container & 30 & 91.1108 & 1.5313 & 90.8723 & 1.3478 & [90.5390, 91.6827] &  &  \\
+\midrule
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\small
+\item N: tamanho da amostra; DP: desvio padrão; IQR: intervalo interquartil; CI: intervalo de confiança; Effect Size: tamanho do efeito (Cohen's d); p-value corrigido por FDR (Benjamini-Hochberg).
+\item Significância: *** p < 0.001, ** p < 0.01, * p < 0.05
+\end{tablenotes}
+\end{table}
+
+\end{document}

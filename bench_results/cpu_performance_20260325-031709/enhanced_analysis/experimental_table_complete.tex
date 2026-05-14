@@ -1,0 +1,42 @@
+% Tabela Experimental Completa - Benchmark Docker vs Apple Container
+% Gerada automaticamente por analyze_results_enhanced.py
+%
+% Para usar no LaTeX, copie o conteúdo da seção desejada
+%
+\documentclass{article}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{array}
+\begin{document}
+
+% ============================================
+% TABELA: CPU/Memory
+% ============================================
+
+\begin{table}[h]
+\centering
+\small
+\caption{Resultados Experimentais: CPU/Memory}
+\label{tab:cpu_memory}
+\begin{tabular}{lccccccccc}
+\toprule
+Cenário & Tool & N & Média & DP & Mediana & IQR & CI 95\% & Effect Size & p-value (FDR) \\
+ & & & & & & & [inferior, superior] & (Cohen's d) & \\
+\midrule
+\multirow{2}{*}{cpu\_1t} & Docker & 30 & 8499.1650 & 19.1788 & 8503.7600 & 18.0175 & [8492.0035, 8506.3265] & -3.1844 & 0.0000*** \\
+ & Container & 30 & 8556.1707 & 16.5256 & 8559.0350 & 23.2850 & [8549.9999, 8562.3414] &  &  \\
+\midrule
+\multirow{2}{*}{cpu\_2t} & Docker & 30 & 16491.0913 & 41.2494 & 16498.9550 & 32.5200 & [16475.6885, 16506.4941] & -1.9077 & 0.0000*** \\
+ & Container & 30 & 16550.8333 & 16.1210 & 16550.6600 & 21.0125 & [16544.8136, 16556.8530] &  &  \\
+\midrule
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\small
+\item N: tamanho da amostra; DP: desvio padrão; IQR: intervalo interquartil; CI: intervalo de confiança; Effect Size: tamanho do efeito (Cohen's d); p-value corrigido por FDR (Benjamini-Hochberg).
+\item Significância: *** p < 0.001, ** p < 0.01, * p < 0.05
+\end{tablenotes}
+\end{table}
+
+\end{document}

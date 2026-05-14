@@ -1,0 +1,48 @@
+=== RELATÓRIO DE ANÁLISE ESTATÍSTICA ROBUSTA ===
+BENCHMARK DOCKER VS APPLE CONTAINER
+
+Data da análise: 2026-03-25 05:33:30.479630
+Versão do script: Enhanced Statistical Analysis v2.0
+
+=== AVALIAÇÃO DE RIGOR METODOLÓGICO (INFORMATIVA) ===
+Esta seção avalia se os dados coletados seguem padrões de rigor metodológico.
+A análise estatística é realizada independentemente deste resultado.
+
+⚠️  Status: Dados não seguem rigor metodológico completo
+   (Análise realizada normalmente, mas resultados devem ser interpretados com cautela)
+
+❌ Pontos de atenção:
+  - fio - container random_write: 30 iterações (Jain requer ao menos 40 para precisão ±5.0%)
+
+⚠️  Recomendações:
+  - fio - container random_read: Alta variabilidade (CV=13.11%)
+  - fio - container random_write: Alta variabilidade (CV=15.57%)
+  - fio - container sequential_read: Alta variabilidade (CV=11.50%)
+
+NOTA: Para rigor metodológico completo, recomenda-se executar com 30 iterações.
+Os resultados apresentados abaixo são válidos, mas podem ter limitações estatísticas.
+
+
+=== ANÁLISE ESTATÍSTICA ROBUSTA (Disk I/O) ===
+Métrica: Throughput (KB/s)
+Resultados dos Testes Estatísticos:
+        scenario  docker_n  container_n  docker_mean  container_mean  docker_std  container_std  docker_median  container_median           test_used  test_statistic      p_value  significant_uncorrected docker_normal container_normal  homogeneous_var  effect_size effect_interpretation  statistical_power power_interpretation  p_value_bonferroni  significant_bonferroni  p_value_fdr_bh  significant_fdr_bh
+     random_read        30           30   182.508000      113.681000    1.312984      14.907274        182.435           110.295 Mann-Whitney U test           870.0 5.569602e-10                     True        Normal       Non-normal             True     6.504255                 Large                1.0                 High        2.227841e-09                    True    5.569602e-10                True
+    random_write        30           30   162.615000       56.361667    0.785743       8.777505        162.805            53.240 Mann-Whitney U test           900.0 3.006634e-11                     True        Normal       Non-normal             True    17.051136                 Large                1.0                 High        1.202654e-10                    True    4.026479e-11                True
+ sequential_read        30           30  4035.680000     2912.637000   13.365637     335.073249       4035.890          2780.420 Mann-Whitney U test           900.0 3.016075e-11                     True        Normal       Non-normal            False     4.736160                 Large                1.0                 High        1.206430e-10                    True    4.026479e-11                True
+sequential_write        30           30  3506.836333     2435.676000   24.574275     214.760125       3511.190          2369.460 Mann-Whitney U test           900.0 3.019859e-11                     True        Normal       Non-normal             True     7.007951                 Large                1.0                 High        1.207944e-10                    True    4.026479e-11                True
+
+=== RESUMO ===
+Testes com diferença significativa: 4/4
+  random_read: Docker é melhor (p=0.000000, d=6.5043)
+  random_write: Docker é melhor (p=0.000000, d=17.0511)
+  sequential_read: Docker é melhor (p=0.000000, d=4.7362)
+  sequential_write: Docker é melhor (p=0.000000, d=7.0080)
+
+
+=== LIMITAÇÕES E CONSIDERAÇÕES ===
+1. Tamanho da amostra limitado pode afetar a robustez dos resultados
+2. Múltiplas comparações aumentam a chance de falsos positivos
+3. Testes não-paramétricos podem ter menor poder que testes paramétricos
+4. Resultados são específicos para o ambiente experimental utilizado
+5. Interpretação dos tamanhos de efeito deve considerar o contexto prático

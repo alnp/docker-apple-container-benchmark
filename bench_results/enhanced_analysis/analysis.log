@@ -1,0 +1,23 @@
+2026-04-21 20:16:23,394 - __main__ - INFO - Logging configurado. Arquivo de log: /Users/alessandrapereira/Desktop/Mestrado/mestrado/final_results/experimento_oficial_round/enhanced_analysis/analysis.log
+2026-04-21 20:16:43,778 - __main__ - INFO - Logging configurado. Arquivo de log: /Users/alessandrapereira/Desktop/Mestrado/mestrado/final_results/experimento_oficial_round/enhanced_analysis/analysis.log
+2026-04-21 20:16:43,782 - __main__ - INFO - Carregado results_main.csv: 60 registros
+2026-04-21 20:16:43,783 - __main__ - INFO - Carregado results_sysbench.csv: 240 registros
+2026-04-21 20:16:43,784 - __main__ - INFO - Carregado results_wrk.csv: 60 registros
+2026-04-21 20:16:43,785 - __main__ - INFO - Carregado results_fio.csv: 240 registros
+2026-04-21 20:16:43,786 - __main__ - INFO - Carregado results_stream.csv: 480 registros
+2026-04-21 20:16:43,787 - __main__ - INFO - Carregado results_math.csv: 240 registros
+2026-04-21 20:16:48,107 - __main__ - INFO - Tabela CSV salva com sucesso: /Users/alessandrapereira/Desktop/Mestrado/mestrado/final_results/experimento_oficial_round/enhanced_analysis/experimental_table_complete.csv
+2026-04-21 20:16:48,120 - __main__ - INFO - Tabela LaTeX salva com sucesso: /Users/alessandrapereira/Desktop/Mestrado/mestrado/final_results/experimento_oficial_round/enhanced_analysis/experimental_table_complete.tex
+2026-04-21 20:16:48,121 - __main__ - INFO - Tabela resumida salva com sucesso: /Users/alessandrapereira/Desktop/Mestrado/mestrado/final_results/experimento_oficial_round/enhanced_analysis/experimental_table_summary.csv
+2026-04-21 20:16:48,165 - __main__ - INFO - Relatório estatístico gerado com sucesso: /Users/alessandrapereira/Desktop/Mestrado/mestrado/final_results/experimento_oficial_round/enhanced_analysis/enhanced_analysis_report.txt
+2026-04-21 20:17:17,279 - __main__ - INFO - Logging configurado. Arquivo de log: /Users/alessandrapereira/Desktop/Mestrado/mestrado/final_results/experimento_oficial_round/enhanced_analysis/analysis.log
+2026-04-21 20:17:17,283 - __main__ - INFO - Carregado results_main.csv: 60 registros
+2026-04-21 20:17:17,284 - __main__ - INFO - Carregado results_sysbench.csv: 240 registros
+2026-04-21 20:17:17,285 - __main__ - INFO - Carregado results_wrk.csv: 60 registros
+2026-04-21 20:17:17,287 - __main__ - INFO - Carregado results_fio.csv: 240 registros
+2026-04-21 20:17:17,289 - __main__ - INFO - Carregado results_stream.csv: 480 registros
+2026-04-21 20:17:17,290 - __main__ - INFO - Carregado results_math.csv: 240 registros
+2026-04-21 20:17:21,469 - __main__ - INFO - Tabela CSV salva com sucesso: /Users/alessandrapereira/Desktop/Mestrado/mestrado/final_results/experimento_oficial_round/enhanced_analysis/experimental_table_complete.csv
+2026-04-21 20:17:21,482 - __main__ - INFO - Tabela LaTeX salva com sucesso: /Users/alessandrapereira/Desktop/Mestrado/mestrado/final_results/experimento_oficial_round/enhanced_analysis/experimental_table_complete.tex
+2026-04-21 20:17:21,484 - __main__ - INFO - Tabela resumida salva com sucesso: /Users/alessandrapereira/Desktop/Mestrado/mestrado/final_results/experimento_oficial_round/enhanced_analysis/experimental_table_summary.csv
+2026-04-21 20:17:21,528 - __main__ - INFO - Relatório estatístico gerado com sucesso: /Users/alessandrapereira/Desktop/Mestrado/mestrado/final_results/experimento_oficial_round/enhanced_analysis/enhanced_analysis_report.txt

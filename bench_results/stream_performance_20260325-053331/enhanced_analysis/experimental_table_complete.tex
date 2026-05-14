@@ -1,0 +1,60 @@
+% Tabela Experimental Completa - Benchmark Docker vs Apple Container
+% Gerada automaticamente por analyze_results_enhanced.py
+%
+% Para usar no LaTeX, copie o conteúdo da seção desejada
+%
+\documentclass{article}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{array}
+\begin{document}
+
+% ============================================
+% TABELA: STREAM
+% ============================================
+
+\begin{table}[h]
+\centering
+\small
+\caption{Resultados Experimentais: STREAM}
+\label{tab:stream}
+\begin{tabular}{lccccccccc}
+\toprule
+Cenário & Tool & N & Média & DP & Mediana & IQR & CI 95\% & Effect Size & p-value (FDR) \\
+ & & & & & & & [inferior, superior] & (Cohen's d) & \\
+\midrule
+\multirow{2}{*}{add\_1t} & Docker & 30 & 86607.8967 & 1408.6178 & 86938.2000 & 710.5250 & [86081.9101, 87133.8832] & 1.1389 & 0.0000*** \\
+ & Container & 30 & 84756.6500 & 1816.6347 & 85341.8000 & 1601.2000 & [84078.3075, 85434.9925] &  &  \\
+\midrule
+\multirow{2}{*}{add\_2t} & Docker & 30 & 96608.8333 & 9649.2341 & 91990.3000 & 431.8250 & [93005.7501, 100211.9166] & 0.0494 & 0.0039** \\
+ & Container & 30 & 96106.1033 & 10679.6133 & 92357.5500 & 403.6250 & [92118.2702, 100093.9365] &  &  \\
+\midrule
+\multirow{2}{*}{copy\_1t} & Docker & 30 & 89106.8400 & 1270.3925 & 89393.5000 & 1601.9750 & [88632.4676, 89581.2124] & 2.2217 & 0.0000*** \\
+ & Container & 30 & 85513.8533 & 1901.8527 & 86189.2000 & 1106.9000 & [84803.6899, 86224.0168] &  &  \\
+\midrule
+\multirow{2}{*}{copy\_2t} & Docker & 30 & 113136.4333 & 8754.1411 & 110364.8000 & 1599.4500 & [109867.5833, 116405.2833] & 0.3200 & 0.0145* \\
+ & Container & 30 & 110823.2300 & 5277.5750 & 109458.1500 & 669.0250 & [108852.5511, 112793.9089] &  &  \\
+\midrule
+\multirow{2}{*}{scale\_1t} & Docker & 30 & 88843.7133 & 2036.2247 & 89366.9000 & 729.2500 & [88083.3745, 89604.0521] & 2.1631 & 0.0000*** \\
+ & Container & 30 & 84937.7567 & 1541.0313 & 85519.9500 & 1823.9750 & [84362.3261, 85513.1872] &  &  \\
+\midrule
+\multirow{2}{*}{scale\_2t} & Docker & 30 & 115888.3633 & 10888.7020 & 110171.7500 & 9425.2000 & [111822.4552, 119954.2715] & 0.6058 & 0.0001*** \\
+ & Container & 30 & 110308.0567 & 7149.3285 & 107750.6500 & 1486.3750 & [107638.4535, 112977.6598] &  &  \\
+\midrule
+\multirow{2}{*}{triad\_1t} & Docker & 30 & 86256.0567 & 1229.1610 & 86452.5000 & 1394.7250 & [85797.0804, 86715.0329] & 0.7274 & 0.0025** \\
+ & Container & 30 & 85171.1333 & 1714.1303 & 85693.8000 & 1654.6000 & [84531.0666, 85811.2001] &  &  \\
+\midrule
+\multirow{2}{*}{triad\_2t} & Docker & 30 & 98399.6967 & 12758.0016 & 92046.0500 & 9693.6000 & [93635.7806, 103163.6128] & -0.0950 & 0.1188 \\
+ & Container & 30 & 99698.2367 & 14519.6988 & 92375.2000 & 8182.5000 & [94276.4920, 105119.9813] &  &  \\
+\midrule
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\small
+\item N: tamanho da amostra; DP: desvio padrão; IQR: intervalo interquartil; CI: intervalo de confiança; Effect Size: tamanho do efeito (Cohen's d); p-value corrigido por FDR (Benjamini-Hochberg).
+\item Significância: *** p < 0.001, ** p < 0.01, * p < 0.05
+\end{tablenotes}
+\end{table}
+
+\end{document}
